@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour
     InputAction moveAction;
     Rigidbody2D myRigidbody2D;
     SurfaceEffector2D surfaceEffector2D;
+    ScoreManager scoreManager;
+
     Vector2 moveVector;
     bool canControlPlayer = true;
     float previousRotation;
@@ -20,6 +22,7 @@ public class PlayerController : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         myRigidbody2D = GetComponent<Rigidbody2D>();
         surfaceEffector2D = FindFirstObjectByType<SurfaceEffector2D>();
+        scoreManager = FindFirstObjectByType<ScoreManager>();
     }
 
     void Update()
@@ -72,7 +75,7 @@ public class PlayerController : MonoBehaviour
         {
             flipCount += 1;
             totalRotation = 0f;
-            print(flipCount);
+            scoreManager.AddScore(100);
         }
 
 
