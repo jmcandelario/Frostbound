@@ -11,6 +11,9 @@ public class PlayerController : MonoBehaviour
     SurfaceEffector2D surfaceEffector2D;
     Vector2 moveVector;
     bool canControlPlayer = true;
+    float previousRotation;
+    float totalRotation;
+    int flipCount;
 
     void Start()
     {
@@ -25,6 +28,7 @@ public class PlayerController : MonoBehaviour
         {
             RotatePlayer();
             BoostPlayer();
+            CalculateFlips();
         }
     }
 
@@ -56,6 +60,23 @@ public class PlayerController : MonoBehaviour
         {
             surfaceEffector2D.speed = baseSpeed;
         }
+    }
+
+    void CalculateFlips()
+    {
+        float currentRotation = transform.rotation.eulerAngles.z;
+
+        totalRotation += Mathf.DeltaAngle(previousRotation, currentRotation);
+
+        if (totalRotation > 340f || totalRotation < -340f)
+        {
+            flipCount += 1;
+            totalRotation = 0f;
+            print(flipCount);
+        }
+
+
+        previousRotation = currentRotation;
     }
 
     public void DisableControls()
